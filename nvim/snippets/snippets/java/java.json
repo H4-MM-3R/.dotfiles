@@ -84,22 +84,22 @@
         ]
     },
     "private_method": {
-        "prefix": "private_method",
+        "prefix": "prm",
         "body": ["private ${1:void} ${2:name}($3) {", "\t$0", "}"],
         "description": "private method"
     },
     "Public method": {
-        "prefix": "public_method",
+        "prefix": "pum",
         "body": ["public ${1:void} ${2:name}(${3}) {", "\t$0", "}"],
         "description": "public method"
     },
     "Private static method": {
-        "prefix": "private_static_method",
+        "prefix": "prsm",
         "body": ["private static ${1:Type} ${2:name}(${3}) {", "\t$0", "}"],
         "description": "private static method"
     },
     "Public static method": {
-        "prefix": "public_static_method",
+        "prefix": "pusm",
         "body": ["public static ${1:void} ${2:name}(${3}) {", "\t$0", "}"],
         "description": "public static method"
     },

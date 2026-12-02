@@ -1,9 +1,28 @@
 lastupdatecheck: 0
 recentrepos:
-- /home/hemram/hackerrankProgress
-- /home/hemram
+    - /home/hemram/git-repos/dotfiles
+    - /home/hemram/git-repos/AOC/
+    - /home/hemram/git-repos/engineboogie
+    - /home/hemram/git-repos/portfolio-vite/
+    - /home/hemram/git-repos/second-brain/
+    - /home/hemram/git-repos/aroma/
+    - /home/hemram/git-repos/aroma
+    - /home/hemram/git-repos/second-brain
+    - /home/hemram/git-repos/aroma-blossom/
+    - /home/hemram/git-repos/kotlin-lsp/
+    - /home/hemram/git-repos/portfolio-vite
+    - /home/hemram/git-repos/dotfiles/
+    - /home/hemram/git-repos/recon.nvim
 startuppopupversion: 5
+lastversion: 0.44.1
 customcommandshistory:
-- :q
-- q
+    - q
+    - :q
 hidecommandlog: false
+ignorewhitespaceindiffview: false
+diffcontextsize: 3
+renamesimilaritythreshold: 50
+localbranchsortorder: recency
+remotebranchsortorder: alphabetical
+gitlogorder: topo-order
+gitlogshowgraph: always

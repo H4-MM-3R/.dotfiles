@@ -35,6 +35,7 @@ return {
                     hl.Title = { fg = "#849900", bg = "none" }
                     hl.SnacksPickerPrompt = { fg = "#849900", bg = "none" }
                     hl.SnacksPickerPreviewTitle = { fg = "#B28500", bg = "none" }
+                    hl.FloatBorder = { fg = "#073642", bg = none }
 
 					-- for Java
 					hl["@lsp.type.namespace.java"] = { fg = "#9eabac" }

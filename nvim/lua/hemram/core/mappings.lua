@@ -1,6 +1,8 @@
 local opts = { noremap = true, silent = true }
 local map = vim.keymap.set
 
+-- vim.opt.winborder = 'rounded'
+
 -- Numbering
 vim.opt.nu = true
 vim.opt.rnu = true
@@ -49,8 +51,8 @@ vim.opt.cmdheight = 1
 vim.opt.scrolloff = 8
 
 -- Sign-Column
-vim.opt.signcolumn = "yes:2"
-vim.opt.statuscolumn = ""
+vim.opt.signcolumn = "yes"
+-- vim.opt.statuscolumn = ""
 
 --highlight 80 columns after text-width
 vim.colorcolumn = "80"
@@ -102,11 +104,21 @@ map("n", "[d", "<Cmd>Lspsaga diagnostic_jump_prev<CR>", opts)
 map("n", "K", function()
     vim.lsp.buf.hover({
         config = {
-            border = "single",
+            border = "border",
         },
-        border = "single",
+        border = "border",
+        max_height = 25,
+        max_width = 120
     })
 end, opts)
+
+vim.keymap.set('n', '<leader>k', function()
+  vim.lsp.buf.hover({
+    max_width = 80,
+    max_height = 20,
+    border = 'rounded',  -- or 'single', 'double', 'solid', 'shadow', none'
+  })
+end)
 map("n", "<leader>ld", "<Cmd>Lspsaga show_buf_diagnostics<CR>", opts)
 map("n", "<leader>lp", "<Cmd>Lspsaga peek_definition<CR>", opts)
 map("n", "<leader>lg", "<Cmd>Lspsaga goto_definition<CR>", opts)

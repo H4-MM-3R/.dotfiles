@@ -18,7 +18,8 @@ return {
 			},
 		},
 		config = function()
-            vim.lsp.buf.hover()
+            local kotlin_shim_root = vim.fn.expand("~/interview-questions/kotlin-single-file-lsp")
+            -- vim.lsp.buf.hover()
 			vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
 				border = "rounded",
 			})
@@ -35,61 +36,114 @@ return {
 			--     vim.lsp.handlers = handlers
 			-- end
 
+
             vim.lsp.config('lua_ls', {
-				capabilities = capabilities,
-				settings = {
-					Lua = {
-						workspace = {
-							checkThirdParty = false,
-						},
-						codeLens = {
-							enable = true,
-						},
-						completion = {
-							callSnippet = "Replace",
-						},
-						doc = {
-							privateName = { "^_" },
-						},
-						hint = {
-							enable = true,
-							setType = false,
-							paramType = true,
-							paramName = "Disable",
-							semicolon = "Disable",
-							arrayIndex = "Disable",
-						},
-					},
-				},
-				handlers = handlers,
+                capabilities = capabilities,
+                settings = {
+                    Lua = {
+                        workspace = {
+                            checkThirdParty = false,
+                        },
+                        codeLens = {
+                            enable = true,
+                        },
+                        completion = {
+                            callSnippet = "Replace",
+                        },
+                        doc = {
+                            privateName = { "^_" },
+                        },
+                        hint = {
+                            enable = true,
+                            setType = false,
+                            paramType = true,
+                            paramName = "Disable",
+                            semicolon = "Disable",
+                            arrayIndex = "Disable",
+                        },
+                    },
+                },
+                handlers = handlers,
             })
-			-- vim.lsp.config("dockerls", {
-			-- 	capabilities = capabilities,
-			-- 	handlers = handlers,
-			-- })
-			-- vim.lsp.config("rust_analyzer", {
-			-- 	capabilities = capabilities_new,
-			-- 	handlers = handlers,
-			-- })
-			vim.lsp.config("bashls", {
-				capabilities = capabilities,
-				handlers = handlers,
-			})
-			vim.lsp.config("pyright", {
-				capabilities = capabilities,
-				handlers = handlers,
-			})
-			-- vim.lsp.config("yamlls", {
-			-- 	capabilities = capabilities,
-			-- 	handlers = handlers,
-			-- })
-			vim.lsp.config("jsonls", {
-				capabilities = capabilities,
-				handlers = handlers,
-			})
-			vim.lsp.config("clangd", {
-				capabilities = capabilities,
-				handlers = handlers,
+            -- vim.lsp.config("dockerls", {
+                -- 	capabilities = capabilities,
+                -- 	handlers = handlers,
+                -- })
+                -- vim.lsp.config("rust_analyzer", {
+                    -- 	capabilities = capabilities_new,
+                    -- 	handlers = handlers,
+                    -- })
+                    vim.lsp.config("bashls", {
+                        capabilities = capabilities,
+                        handlers = handlers,
+                    })
+                    vim.lsp.config("pyright", {
+                        capabilities = capabilities,
+                        handlers = handlers,
+                    })
+                    -- vim.lsp.config("yamlls", {
+                        -- 	capabilities = capabilities,
+                        -- 	handlers = handlers,
+                        -- })
+                        vim.lsp.config("jsonls", {
+                            capabilities = capabilities,
+                            handlers = handlers,
+                        })
+                        vim.lsp.config("clangd", {
+                            capabilities = capabilities,
+                            handlers = handlers,
+                        })
+                        vim.lsp.config("kotlin_lsp", {
+                            single_file_support = true,
+                            capabilities = capabilities,
+                            handlers = handlers,
+
+                            -- root_dir = function(bufnr, on_dir)
+                            --     local file = vim.api.nvim_buf_get_name(bufnr)
+                            --
+                            --     if file == "" then
+                            --         return
+                            --     end
+                            --
+                            --     file = vim.fs.normalize(file)
+                            --
+                            --     -- Gradle Kotlin scripts are not standalone source files
+                            --     if file:match("%.gradle%.kts$") then
+                            --         return
+                            --     end
+                            --
+                            --     local file_dir = vim.fs.dirname(file)
+                            --
+                            --     -- First try to find a real Kotlin project
+                            --     local project_root = vim.fs.root(file_dir, {
+                            --         "settings.gradle.kts",
+                            --         "settings.gradle",
+                            --         "build.gradle.kts",
+                            --         "build.gradle",
+                            --         "pom.xml",
+                            --         ".git",
+                            --     })
+                            --
+                            --     -- Normal project
+                            --     if project_root
+                            --         and not vim.startswith(file, kotlin_shim_root)
+                            --         then
+                            --             on_dir(project_root)
+                            --             return
+                            --         end
+                            --
+                            --         -- Standalone .kt file only
+                            --         if file:match("%.kt$") then
+                            --             vim.env.KOTLIN_SINGLE_FILE = file
+                            --
+                            --             on_dir(kotlin_shim_root)
+                            --         end
+                            --     end,
+                -- cmd = { "faketime", "2026-10-10", "kotlin-lsp", "--stdio" },
+
+                -- reuse_client = function()
+                --     return false
+                -- end,
 			})
 			-- vim.lsp.config("ts_ls", {
 			-- 	capabilities = capabilities,
@@ -443,6 +497,10 @@ return {
 					kotlin = { "ktfmt" },
 					graphql = { "prettier" },
 					solidity = { "prettier" },
+                    typescript = { "prettier" },
+                    javascript = { "prettier" },
+                    typescriptreact = { "prettier" },
+                    javascriptreact = { "prettier" },
 					python = { "black" },
 					csharp = { "csharpier" },
 					go = { "gofmt", "goimports-reviser" },
@@ -451,8 +509,15 @@ return {
 				},
 			})
 		end,
-	},
-	{
+    },
+    {
+        "L3MON4D3/LuaSnip",
+        -- follow latest release.
+        version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+        -- install jsregexp (optional!).
+        build = "make install_jsregexp"
+    },
+    {
 		"hrsh7th/nvim-cmp",
 		event = "InsertEnter",
 		dependencies = {
@@ -596,6 +661,7 @@ return {
 					},
 				},
 				lightbulb = {
+                    enable = true,
 					virtual_text = false,
 				},
 				symbol_in_winbar = {
@@ -614,7 +680,7 @@ return {
 		event = { "BufReadPre", "BufNewFile" },
 		dependencies = {
 			"williamboman/mason.nvim",
-			"jose-elias-alvarez/null-ls.nvim",
+			"nvimtools/none-ls.nvim",
 		},
 		config = function()
 			require("mason-null-ls").setup({

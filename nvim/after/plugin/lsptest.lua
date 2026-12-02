@@ -1,7 +1,7 @@
 -- local client = nil
 -- return {}
 
-vim.lsp.log.set_level("debug")
+-- vim.lsp.log.set_level("debug")
 
  -- vim.api.nvim_create_autocmd("FileType", {
  -- 	pattern = "kotlin",
@@ -33,18 +33,19 @@ vim.lsp.log.set_level("debug")
  -- 	end,
  -- })
 
-local root_dir = vim.fs.root(0, {"settings.gradle.kts", "settings.gradle"})
-if not root_dir then
-    root_dir = vim.fs.root(0, {"build.gradle.kts", "build.gradle"})
-end
+-- vim.lsp.log.set_level("debug")
 
-vim.lsp.config['kotlinlsp'] = {
-    cmd = { '/home/hemram/git-repos/kotlin-lsp/lsp-dist/kotlin-lsp-2.0/bin/kotlin-lsp' },
-    -- cmd = { '/home/hemram/git-repos/Unblockt/server/build/install/server/bin/server', '/home/hemram/.cache/unblockt/logs' },
-    -- cmd = vim.lsp.rpc.connect('0.0.0.0', tonumber(2090)),
-    filetypes = { 'kotlin' },
-    root_dir = root_dir
-}
-
-
-vim.lsp.enable('kotlinlsp')
+-- local root_dir = vim.fs.root(0, {"settings.gradle.kts", "settings.gradle"})
+-- if not root_dir then
+--     root_dir = vim.fs.root(0, {"build.gradle.kts", "build.gradle"})
+-- end
+-- --
+-- vim.lsp.config['kotlinlsp'] = {
+--     cmd = { '/home/hemram/git-repos/kotlin-lsp/lsp-dist/kotlin-lsp-2.0/bin/kotlin-lsp' },
+--     -- cmd = vim.lsp.rpc.connect('0.0.0.0', tonumber(2090)),
+--     filetypes = { 'kotlin' },
+--     root_dir = root_dir
+-- }
+--
+--
+-- vim.lsp.enable('kotlinlsp')

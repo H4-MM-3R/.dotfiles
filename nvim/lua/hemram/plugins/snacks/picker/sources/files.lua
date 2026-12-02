@@ -15,7 +15,9 @@ return {
 			return ret
 		end
 		local path = Snacks.picker.util.path(item) or item.file
-		path = Snacks.picker.util.truncpath(path, picker.opts.formatters.file.truncate or 40, { cwd = picker:cwd() })
+		-- path = Snacks.picker.util.truncpath(path, picker.opts.formatters.file.truncate or 40, { cwd = picker:cwd() })
+        local truncate = tonumber(picker.opts.formatters.file.truncate) or 40
+        path = Snacks.picker.util.truncpath(path, truncate, { cwd = picker:cwd() })
 		local name, cat = path, "file"
 		if item.buf and vim.api.nvim_buf_is_loaded(item.buf) then
 			name = vim.bo[item.buf].filetype
@@ -31,7 +33,9 @@ return {
 			if item.dir and item.open then
 				icon = picker.opts.icons.files.dir_open
 			end
-			icon = Snacks.picker.util.align(icon, picker.opts.formatters.file.icon_width or 2)
+			-- icon = Snacks.picker.util.align(icon, picker.opts.formatters.file.icon_width or 2)
+            local icon_width = tonumber(picker.opts.formatters.file.icon_width) or 2
+            icon = Snacks.picker.util.align(icon, icon_width)
 			ret[#ret + 1] = { icon, hl, virtual = true }
 		end
 

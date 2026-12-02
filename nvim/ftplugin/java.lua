@@ -7,7 +7,6 @@
 -- }
 --
 -- local config = {
---
 -- 	    cmd = {
 -- 	        'jdtls',
 -- 	        "configuration",

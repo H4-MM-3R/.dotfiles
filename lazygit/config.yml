@@ -1,0 +1,51 @@
+customCommands:
+  - key: "C"
+    command: "claude_commit"
+    description: "commit with Claude Code"
+    context: "files"
+    loadingText: "Committing with Claude Code...."
+    output: terminal
+git: 
+  autoFetch: false
+  diffRenderers:
+    - command: delta --dark --syntax-theme="Solarized (dark)" --paging=never
+gui:
+  mouseEvents: false
+  scrollHeight: 30
+  theme:
+    activeBorderColor:
+      - green
+    inactiveBorderColor:
+      - default
+
+    searchingActiveBorderColor:
+      - cyan
+      - bold
+
+    optionsTextColor:
+      - yellow
+
+    selectedLineBgColor:
+      - '#063540'
+      - bold
+
+    inactiveViewSelectedLineBgColor:
+      - red
+
+    cherryPickedCommitFgColor:
+      - blue
+
+    cherryPickedCommitBgColor:
+      - cyan
+
+    markedBaseCommitFgColor:
+      - blue
+
+    markedBaseCommitBgColor:
+      - yellow
+
+    unstagedChangesColor:
+      - red
+
+    defaultFgColor:
+      - '#657b83'

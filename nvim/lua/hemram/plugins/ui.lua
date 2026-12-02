@@ -297,16 +297,34 @@ return {
         },
 		config = function()
 			require("noice").setup({
-				lsp = {
-					override = {
-						["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-						["vim.lsp.util.stylize_markdown"] = true,
-						["cmp.entry.get_documentation"] = true,
-					},
-					progress = {
-						enabled = false,
-					},
-				},
+                lsp = {
+                    progress = {
+                        enabled = true,
+                    },
+                    hover = {
+                        enabled = true
+                    },
+                    override = {
+                        ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+                        ["vim.lsp.util.stylize_markdown"] = true,
+                        ["cmp.entry.get_documentation"] = true,
+                    },
+                    documentation = {
+                        view = "hover",
+
+                        opts = {
+                            lang = "markdown",
+                            replace = true,
+                            render = "plain",
+                            format = { "{message}" },
+
+                            win_options = {
+                                concealcursor = "n",
+                                conceallevel = 3,
+                            },
+                        },
+                    },
+                },
 				cmdline = {
 					enabled = true,
 					view = "cmdline",
@@ -370,9 +388,17 @@ return {
 					{
 						filter = { event = "msg_show", min_height = 20 },
 						view = "cmdline_output",
-					},
-				},
-			})
+                    },
+                },
+                views = {
+                    hover = {
+                        border = {
+                            style = "bold", -- bold, double, shadow, single, solid, rounded
+                        },
+                        position = { row = 0, col = 0 },
+                    },
+                }
+            })
 		end,
 	},
 	-- {

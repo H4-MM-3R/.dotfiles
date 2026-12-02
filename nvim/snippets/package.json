@@ -14,6 +14,18 @@
         "path": "./snippets/cpp/cppdoc.json"
       },
       {
+          "language": "java",
+          "path": "./snippets/java/java.json"
+      },
+      {
+          "language": "java-testing",
+          "path": "./snippets/java/java-tests.json"
+      },
+      {
+          "language": "javadoc",
+          "path": "./snippets/java/javadoc.json"
+      },
+      {
         "language": [
           "csharp",
           "cs"
